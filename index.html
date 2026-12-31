@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Abade">
+<meta name="theme-color" content="#0c0c0f">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Painel Abade · SPY</title>
+<style>
+:root{--bg:#0c0c0f;--panel:#151519;--panel2:#1b1b21;--line:#2a2a30;--fg:#edf1f6;--muted:#a3a3ae;--dim:#6d6d78;--mint:#86cbb2;--red:#f48b90;--amber:#e8c37e;--blue:#8fb4e8}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;font-size:14px;font-feature-settings:"tnum" 1,"cv11" 1}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.02em}.brand span{color:var(--mint)}
+.sync{color:var(--muted);font-size:12px}.sync.late{color:var(--red)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill,select,input[type=date],input[type=search]{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+.pill{cursor:pointer}.pill:hover{border-color:var(--mint)}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;overflow-x:auto}
+.seg button{background:none;border:0;padding:6px 11px;border-radius:7px;cursor:pointer;color:var(--muted);white-space:nowrap;font-size:13px}
+.seg button.on{background:var(--panel2);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
+.alert{background:#2a1517;border:1px solid #5a2a2e;color:var(--red);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-weight:600}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-bottom:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.big .lbl{color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.big .val{font-size:40px;font-weight:800;letter-spacing:-.03em;margin:6px 0 4px}
+.split{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px}.split b{color:var(--fg);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.kpi .lbl{color:var(--muted);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.kpi .val{font-size:22px;font-weight:700;margin-top:6px;letter-spacing:-.02em}
+.kpi .sub{color:var(--dim);font-size:12px;margin-top:3px}
+.pos{color:var(--mint)}.neg{color:var(--red)}.warn{color:var(--amber)}
+.row2{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-bottom:12px}
+h2{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+h2 small{font-weight:500;text-transform:none;letter-spacing:0;color:var(--dim)}
+svg text{font-family:Inter,sans-serif;fill:var(--dim);font-size:10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .dh{color:var(--dim);font-size:10.5px;text-align:center;font-weight:600}
+.cal .d{border-radius:8px;padding:6px 4px;min-height:48px;background:var(--panel2);cursor:pointer;border:1px solid transparent;font-size:10.5px}
+.cal .d .n{color:var(--muted);font-weight:600}.cal .d .v{font-weight:700;margin-top:4px;font-size:11px}
+.cal .d.sel{border-color:var(--mint)}.cal .d.empty{background:none;cursor:default}
+.cal .d.nodata{opacity:.4;cursor:default}
+.calnav{display:flex;gap:6px;align-items:center}.calnav button{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:2px 9px;cursor:pointer}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.tabs .seg{flex:0 0 auto}
+.tabs .grow{flex:1}
+.tbl{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{padding:9px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);font-size:13px}
+th{background:var(--panel2);color:var(--muted);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;position:sticky;top:0;user-select:none}
+th:first-child,td:first-child{text-align:left;max-width:380px;overflow:hidden;text-overflow:ellipsis}
+tbody tr:hover{background:#18181d}
+tfoot td{font-weight:700;background:var(--panel2);border-bottom:0}
+.st{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:middle;background:var(--dim)}
+.st.on{background:var(--mint)}.st.bad{background:var(--red)}
+.tag{font-size:10.5px;padding:2px 6px;border-radius:5px;background:var(--panel2);color:var(--muted);margin-left:6px;border:1px solid var(--line)}
+.bar{height:6px;border-radius:3px;background:var(--panel2);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--mint)}
+.hours{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.hours div{background:var(--panel2);border-radius:8px;padding:7px;font-size:11px}
+.hours b{display:block;font-size:13px;margin-top:3px}
+.empty-msg{color:var(--dim);padding:30px;text-align:center}
+.foot{color:var(--dim);font-size:11.5px;text-align:center;margin-top:24px}
+@media(max-width:900px){.hero,.row2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.big .val{font-size:34px}.hours{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><div class="brand">Painel <span>Abade</span> · SPY</div><div class="sync" id="sync">carregando…</div></div>
+    <div class="ctrl">
+      <div class="seg" id="period"></div>
+      <input type="date" id="dIni" hidden><input type="date" id="dFim" hidden>
+      <button class="pill" id="refresh">↻ Atualizar</button>
+    </div>
+  </div>
+  <div id="alerts"></div>
+  <div class="hero">
+    <div class="card big">
+      <div class="lbl">Lucro líquido</div>
+      <div class="val" id="lucro">—</div>
+      <div class="split" id="lucroSplit"></div>
+    </div>
+    <div class="card big">
+      <div class="lbl">ROI</div>
+      <div class="val" id="roi">—</div>
+      <div class="split" id="roiSplit"></div>
+    </div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="row2">
+    <div class="card"><h2>Evolução do dia <small id="chartInfo"></small></h2><div id="chart"></div><div id="hourGrid" style="margin-top:12px"></div></div>
+    <div class="card"><h2><span>Calendário</span><span class="calnav"><button id="calPrev">‹</button><small id="calTitle"></small><button id="calNext">›</button></span></h2><div class="cal" id="cal"></div><div class="split" id="calSum" style="margin-top:12px"></div></div>
+  </div>
+  <div class="card">
+    <div class="tabs">
+      <div class="seg" id="tabs"></div>
+      <div class="seg" id="stFilter"></div>
+      <div class="seg" id="tipoFilter"></div>
+      <div class="grow"></div>
+      <select id="contaFilter"><option value="">Todas as contas</option></select>
+      <input type="search" id="q" placeholder="Buscar…">
+    </div>
+    <div class="tbl" id="table"></div>
+  </div>
+  <div class="foot">Dados: UTMify + Meta · valores em US$ · imposto já descontado no lucro líquido</div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const BASE='data/';
+const S={period:'Hoje',tab:'Campanhas',st:'Com gasto',tipo:'Todos',conta:'',q:'',sort:{k:'gasto',d:-1},cal:null,index:[],cache:{},days:[]};
+const PERIODS=['Hoje','Ontem','7 dias','30 dias','Este mês','Tudo','Data'];
+const hojeBRT=()=>new Date(Date.now()-3*3600e3).toISOString().slice(0,10);
+const addD=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const m=v=>(v<0?'−':'')+'US$ '+Math.abs(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const mk=v=>{const a=Math.abs(v||0);return (v<0?'−':'')+(a>=1000?(a/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+'k':Math.round(a))};
+const n=v=>(v||0).toLocaleString('pt-BR');
+const r2=v=>isFinite(v)&&v?v.toFixed(2).replace('.',','):'—';
+const cls=v=>v>0?'pos':v<0?'neg':'';
+const roiCls=v=>!v?'':v>=1.5?'pos':v>=1?'warn':'neg';
+const pct=v=>isFinite(v)?Math.round(v*100)+'%':'—';
+
+async function get(p,fresh){if(!fresh&&S.cache[p])return S.cache[p];try{const r=await fetch(BASE+p+(fresh?'?t='+Date.now():''),{cache:'no-store'});if(!r.ok)return null;const j=await r.json();S.cache[p]=j;return j}catch{return null}}
+
+function range(){const t=hojeBRT();switch(S.period){
+ case'Hoje':return[t,t];case'Ontem':return[addD(t,-1),addD(t,-1)];
+ case'7 dias':return[addD(t,-6),t];case'30 dias':return[addD(t,-29),t];
+ case'Este mês':return[t.slice(0,8)+'01',t];case'Tudo':return[S.index[0]||t,t];
+ case'Data':return[$('#dIni').value||t,$('#dFim').value||$('#dIni').value||t]}}
+
+const Z=()=>({gasto:0,vendas:0,imposto:0,taxas:0,pendentes:0,fat:0,lucro:0,uv:0,uf:0});
+function acc(a,o){a.gasto+=o.gasto||0;a.vendas+=o.vendas||0;a.imposto+=o.imposto||0;a.taxas+=o.taxas||0;a.pendentes+=o.pendentes||0;a.fat+=o.fat||0;a.lucro+=o.lucro||0;a.uv+=o.upsell?.vendas||0;a.uf+=o.upsell?.fat||0;return a}
+
+async function load(fresh){
+ const idx=await get('index.json',fresh);S.index=(idx?.abade||[]).sort();
+ const[a,b]=range();const want=S.index.filter(d=>d>=a&&d<=b);
+ const t=hojeBRT();
+ S.days=(await Promise.all(want.map(d=>get('abade/'+d+'.json',fresh||d===t)))).filter(Boolean);
+ render();
+}
+
+function aggregate(){
+ const R=Z(),C={},K={},A={},P={};
+ for(const d of S.days){
+  acc(R,d.resumo||{});
+  for(const c of d.contas||[]){const o=C[c.conta]||=Object.assign(Z(),{nome:c.conta,conta:c.conta,status:c.status});acc(o,c);o.status=c.status}
+  for(const c of d.campanhas||[]){const o=K[c.campanha_id]||=Object.assign(Z(),{nome:c.campanha,conta:c.conta,status:c.status,tipo:c.tipo,leva:c.leva,estr:c.estrutura});acc(o,c);o.status=c.status}
+  for(const c of d.anuncios||[]){const o=A[c.id]||=Object.assign(Z(),{nome:c.nome,conta:c.conta,status:c.status,tipo:c.tipo,leva:c.leva,camp:c.campanha});acc(o,c);o.status=c.status}
+  for(const[k,v]of Object.entries(d.paises||{})){const o=P[k]||=Object.assign(Z(),{nome:k});o.vendas+=v.f||0;o.uv+=v.u||0;o.fat+=(v.cents||0)/100}
+ }
+ return{R,C,K,A,P};
+}
+
+function render(){
+ const{R,C,K,A,P}=aggregate();const last=S.days.at(-1);
+ // sync
+ const up=last?.atualizado_em?new Date(last.atualizado_em):null;
+ if(up){const hh=d=>d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
+  const nx=new Date(Math.ceil((up.getTime()+1000)/600e3)*600e3);const late=Date.now()-nx>5*60e3;
+  $('#sync').textContent='Atualizado '+hh(up)+' · próxima '+hh(nx)+(late?' · atrasada':'');$('#sync').className='sync'+(late?' late':'')}
+ else $('#sync').textContent='sem dados nesse período';
+ // alerts: contas com problema (último dia)
+ const bad=(last?.contas||[]).filter(c=>c.status&&!['ACTIVE','DISABLED','CLOSED'].includes(c.status));
+ $('#alerts').innerHTML=bad.length?`<div class="alert">⚠ Conta com problema: ${bad.map(c=>c.conta+' ('+c.status+')').join(', ')}</div>`:'';
+ // hero
+ const bruto=R.fat-R.gasto,roi=R.gasto?R.fat/R.gasto:0,cpa=R.vendas?R.gasto/R.vendas:0;
+ const front=R.fat-R.uf,upTx=R.vendas?R.uv/R.vendas:0;
+ $('#lucro').textContent=m(R.lucro);$('#lucro').className='val '+cls(R.lucro);
+ $('#lucroSplit').innerHTML=`<span>Bruto <b class="${cls(bruto)}">${m(bruto)}</b></span><span>Imposto <b class="neg">${m(-R.imposto)}</b></span>${R.taxas?`<span>Taxas <b class="neg">${m(-R.taxas)}</b></span>`:''}`;
+ $('#roi').textContent=r2(roi);$('#roi').className='val '+roiCls(roi);
+ $('#roiSplit').innerHTML=`<span>CPA <b>${cpa?m(cpa):'—'}</b></span><span>Margem <b class="${cls(R.lucro)}">${R.fat?pct(R.lucro/R.fat):'—'}</b></span>`;
+ const k=[
+  ['Faturamento',m(R.fat),`front ${m(front)} · upsell ${m(R.uf)}`],
+  ['Gasto',m(R.gasto),`${Object.values(K).filter(c=>c.gasto>0).length} campanhas com gasto`],
+  ['Vendas front',n(R.vendas),`ticket médio ${R.vendas?m(front/R.vendas):'—'}`],
+  ['Upsell',n(R.uv),`taxa <b class="${upTx>=.5?'pos':upTx>=.3?'warn':'neg'}">${pct(upTx)}</b> · ${m(R.uf)}`],
+  ['Pendentes',n(R.pendentes),'boletos/pix aguardando'],
+  ['CPA',cpa?m(cpa):'—','ticket front US$ 33'],
+  ['Lucro bruto',m(bruto),'antes do imposto'],
+  ['Imposto',m(R.imposto),R.fat?pct(R.imposto/R.fat)+' do faturamento':'—'],
+ ];
+ $('#kpis').innerHTML=k.map(([l,v,s])=>`<div class="card kpi"><div class="lbl">${l}</div><div class="val">${v}</div><div class="sub">${s}</div></div>`).join('');
+ renderChart();renderCal();renderTable({C,K,A,P});
+}
+
+async function renderChart(){
+ const[a,b]=range();const d=b;const h=await get('abade/horas/'+d+'.json',d===hojeBRT());
+ if(!h||!h.length){$('#chart').innerHTML='<div class="empty-msg">Sem histórico por hora pra '+d.split('-').reverse().join('/')+'</div>';$('#hourGrid').innerHTML='';$('#chartInfo').textContent='';return}
+ const W=760,H=230,pl=44,pr=10,pt=10,pb=24;const sec=s=>{const[x,y,z]=s.split(':').map(Number);return x*3600+y*60+(z||0)};
+ const xs=v=>pl+(v/86400)*(W-pl-pr);const vals=h.flatMap(p=>[p.lucro,p.fat,p.gasto]);const mx=Math.max(10,...vals),mn=Math.min(0,...vals);
+ const ys=v=>pt+(mx-v)/(mx-mn)*(H-pt-pb);
+ const line=(k,c,w=2)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" points="${h.map(p=>xs(sec(p.hora)).toFixed(1)+','+ys(p[k]).toFixed(1)).join(' ')}"/>`;
+ let g='';for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="#2a2a30"/><text x="${pl-6}" y="${ys(v)+3}" text-anchor="end">${mk(v)}</text>`}
+ for(let t=0;t<=24;t+=3)g+=`<text x="${xs(t*3600)}" y="${H-6}" text-anchor="middle">${String(t).padStart(2,'0')}h</text>`;
+ g+=`<line x1="${pl}" x2="${W-pr}" y1="${ys(0)}" y2="${ys(0)}" stroke="#6d6d78" stroke-dasharray="3 3"/>`;
+ const pk=h.reduce((a,p)=>p.lucro>a.lucro?p:a,h[0]),lt=h.at(-1);
+ g+=`<circle cx="${xs(sec(pk.hora))}" cy="${ys(pk.lucro)}" r="4" fill="#86cbb2"/>`;
+ $('#chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%">${g}${line('gasto','#f48b90',1.5)}${line('fat','#8fb4e8',1.5)}${line('lucro','#86cbb2',2.5)}</svg><div class="split" style="font-size:12px"><span><b style="color:var(--mint)">━</b> lucro</span><span><b style="color:var(--blue)">━</b> faturamento</span><span><b style="color:var(--red)">━</b> gasto</span><span>Pico <b class="pos">${m(pk.lucro)}</b> às ${pk.hora.slice(0,5)}</span><span>Devolveu <b class="${pk.lucro-lt.lucro>0?'neg':''}">${m(pk.lucro-lt.lucro)}</b></span></div>`;
+ $('#chartInfo').textContent=d.split('-').reverse().join('/');
+ // por faixa de 3h
+ const bands=[];for(let i=0;i<8;i++){const end=h.filter(p=>sec(p.hora)<(i+1)*3*3600).at(-1),st=h.filter(p=>sec(p.hora)<i*3*3600).at(-1)||{vendas:0,gasto:0,fat:0,lucro:0};if(!end||sec(end.hora)<i*3*3600&&i>0&&st===end){bands.push(null);continue}bands.push({v:end.vendas-st.vendas,g:end.gasto-st.gasto,f:end.fat-st.fat,l:end.lucro-st.lucro})}
+ $('#hourGrid').innerHTML='<div class="hours">'+bands.map((b,i)=>`<div><span style="color:var(--dim)">${String(i*3).padStart(2,'0')}–${String(i*3+3).padStart(2,'0')}h</span>${b?`<b class="${cls(b.l)}">${mk(b.l)}</b><span style="color:var(--dim)">${b.v} vd · ROI ${b.g?r2(b.f/b.g):'—'}</span>`:'<b>—</b>'}</div>`).join('')+'</div>';
+}
+
+async function renderCal(){
+ const t=hojeBRT();S.cal||=t.slice(0,7);const[y,mo]=S.cal.split('-').map(Number);
+ $('#calTitle').textContent=new Date(Date.UTC(y,mo-1,15)).toLocaleDateString('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'});
+ const first=new Date(Date.UTC(y,mo-1,1)).getUTCDay(),dim=new Date(Date.UTC(y,mo,0)).getUTCDate();
+ const days=[];for(let i=1;i<=dim;i++)days.push(S.cal+'-'+String(i).padStart(2,'0'));
+ const data=await Promise.all(days.map(d=>S.index.includes(d)?get('abade/'+d+'.json'):null));
+ const[a,b]=range();let tot=Z(),nd=0,pos=0;
+ let html='DSTQQSS'.split('').map(x=>`<div class="dh">${x}</div>`).join('')+'<div class="d empty"></div>'.repeat(first);
+ days.forEach((d,i)=>{const j=data[i];const r=j?.resumo;if(r){acc(tot,r);nd++;if(r.lucro>0)pos++}
+  const sel=d>=a&&d<=b;const bg=r?(r.lucro>=0?`rgba(134,203,178,${Math.min(.45,.08+Math.abs(r.lucro)/600)})`:`rgba(244,139,144,${Math.min(.45,.08+Math.abs(r.lucro)/600)})`):'';
+  html+=`<div class="d${r?'':' nodata'}${sel?' sel':''}" data-d="${r?d:''}" style="${bg?'background:'+bg:''}"><div class="n">${i+1}</div>${r?`<div class="v">${mk(r.lucro)}</div><div style="color:var(--muted)">${r.gasto?r2(r.fat/r.gasto):'—'}</div>`:''}</div>`});
+ $('#cal').innerHTML=html;
+ $('#calSum').innerHTML=nd?`<span>Mês <b class="${cls(tot.lucro)}">${m(tot.lucro)}</b></span><span>ROI <b>${r2(tot.fat/tot.gasto)}</b></span><span>Dias no verde <b>${pos}/${nd}</b></span><span>Imposto <b class="neg">${m(-tot.imposto)}</b></span>`:'';
+ $('#cal').querySelectorAll('.d[data-d]').forEach(el=>{if(el.dataset.d)el.onclick=()=>{S.period='Data';$('#dIni').value=$('#dFim').value=el.dataset.d;drawPeriod();load()}});
+}
+
+const COLS=[['nome','Nome'],['conta','Conta'],['gasto','Gasto'],['vendas','Vendas'],['cpa','CPA'],['fat','Faturam.'],['uv','Upsell'],['lucro','Lucro'],['roi','ROI']];
+function renderTable({C,K,A,P}){
+ const src={Contas:C,Campanhas:K,Anúncios:A,Países:P}[S.tab];
+ let rows=Object.values(src).map(o=>({...o,roi:o.gasto?o.fat/o.gasto:0,cpa:o.vendas?o.gasto/o.vendas:0}));
+ const contas=[...new Set(Object.values(K).map(o=>o.conta).concat(Object.keys(C)))].filter(Boolean).sort((a,b)=>parseInt(a.replace(/\D/g,''))-parseInt(b.replace(/\D/g,''))||a.localeCompare(b));
+ const cf=$('#contaFilter');const cur=S.conta;cf.innerHTML='<option value="">Todas as contas</option>'+contas.map(c=>`<option${c===cur?' selected':''}>${c}</option>`).join('');
+ const isOn=o=>o.status==='ACTIVE';
+ if(S.tab!=='Países'){
+  if(S.st==='Ativas')rows=rows.filter(o=>isOn(o)||(S.tab==='Contas'));
+  if(S.st==='Com gasto')rows=rows.filter(o=>o.gasto>0);
+  if(S.st==='Com venda')rows=rows.filter(o=>o.vendas>0);
+  if(S.tipo!=='Todos'&&S.tab!=='Contas')rows=rows.filter(o=>o.tipo===S.tipo);
+  if(S.conta)rows=rows.filter(o=>o.conta===S.conta);
+ }
+ if(S.q){const q=S.q.toLowerCase();rows=rows.filter(o=>(o.nome+' '+(o.camp||'')+' '+(o.leva||'')).toLowerCase().includes(q))}
+ const{k,d}=S.sort;rows.sort((a,b)=>(typeof a[k]==='string'?a[k].localeCompare(b[k]):(a[k]||0)-(b[k]||0))*d);
+ const cols=S.tab==='Países'?COLS.filter(c=>['nome','vendas','uv','fat'].includes(c[0])):S.tab==='Contas'?COLS.filter(c=>c[0]!=='conta'):COLS;
+ const T=rows.reduce((a,o)=>acc(a,{...o,upsell:{vendas:o.uv,fat:o.uf}}),Z());
+ const cell=(c,o)=>{switch(c){
+  case'nome':{const st=o.status?`<span class="st ${o.status==='ACTIVE'?'on':/DISABLED|UNSETTLED|PENDING|CLOSED/.test(o.status)?'bad':''}" title="${o.status}"></span>`:'';const tg=S.tab==='Campanhas'&&o.tipo==='Aquecimento'?'<span class="tag">aquec.</span>':'';const sub=S.tab==='Anúncios'?`<div style="color:var(--dim);font-size:11px">${o.camp||''}</div>`:'';return `<td title="${o.nome}">${st}${o.nome}${tg}${sub}</td>`}
+  case'conta':return`<td>${o.conta||''}</td>`;case'gasto':return`<td>${m(o.gasto)}</td>`;case'vendas':return`<td>${o.vendas||'—'}</td>`;
+  case'cpa':return`<td>${o.cpa?m(o.cpa):'—'}</td>`;case'fat':return`<td>${m(o.fat)}</td>`;case'uv':return`<td>${o.uv||'—'}</td>`;
+  case'lucro':return`<td class="${cls(o.lucro)}">${m(o.lucro)}</td>`;case'roi':return`<td class="${roiCls(o.roi)}">${r2(o.roi)}</td>`}};
+ const tr=T.gasto?T.fat/T.gasto:0;
+ const foot={nome:`Total · ${rows.length}`,conta:'',gasto:m(T.gasto),vendas:T.vendas,cpa:T.vendas?m(T.gasto/T.vendas):'—',fat:m(T.fat),uv:T.uv,lucro:`<span class="${cls(T.lucro)}">${m(T.lucro)}</span>`,roi:`<span class="${roiCls(tr)}">${r2(tr)}</span>`};
+ $('#table').innerHTML=rows.length?`<table><thead><tr>${cols.map(([c,l])=>`<th data-k="${c}">${l}${S.sort.k===c?(S.sort.d<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(o=>`<tr>${cols.map(([c])=>cell(c,o)).join('')}</tr>`).join('')}</tbody><tfoot><tr>${cols.map(([c])=>`<td>${foot[c]}</td>`).join('')}</tr></tfoot></table>`:'<div class="empty-msg">Nada aqui com esses filtros</div>';
+ $('#table').querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;S.sort={k,d:S.sort.k===k?-S.sort.d:-1};render()});
+}
+
+function seg(el,items,key,cb){el.innerHTML=items.map(i=>`<button class="${S[key]===i?'on':''}">${i}</button>`).join('');el.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{S[key]=items[i];seg(el,items,key,cb);cb()})}
+function drawPeriod(){seg($('#period'),PERIODS,'period',()=>{const c=S.period==='Data';$('#dIni').hidden=$('#dFim').hidden=!c;if(c&&!$('#dIni').value)$('#dIni').value=$('#dFim').value=hojeBRT();load()});const c=S.period==='Data';$('#dIni').hidden=$('#dFim').hidden=!c}
+drawPeriod();
+seg($('#tabs'),['Campanhas','Anúncios','Contas','Países'],'tab',render);
+seg($('#stFilter'),['Ativas','Com gasto','Com venda','Todas'],'st',render);
+seg($('#tipoFilter'),['Todos','Venda','Aquecimento'],'tipo',render);
+$('#contaFilter').onchange=e=>{S.conta=e.target.value;render()};
+$('#q').oninput=e=>{S.q=e.target.value;render()};
+$('#dIni').onchange=$('#dFim').onchange=()=>load();
+$('#refresh').onclick=()=>{S.cache={};load(true)};
+$('#calPrev').onclick=()=>{const[y,m]=S.cal.split('-').map(Number);const d=new Date(Date.UTC(y,m-2,1));S.cal=d.toISOString().slice(0,7);renderCal()};
+$('#calNext').onclick=()=>{const[y,m]=S.cal.split('-').map(Number);const d=new Date(Date.UTC(y,m,1));S.cal=d.toISOString().slice(0,7);renderCal()};
+let dia=hojeBRT();
+setInterval(()=>{if(hojeBRT()!==dia){dia=hojeBRT();S.cal=dia.slice(0,7)}load(true)},60e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(true)});
+load(true);
+</script>
+</body>
+</html>
