@@ -216,7 +216,7 @@ async function renderGoal(){
  <div class="gl"><div class="t">${max?'Meta máxima batida 🔥':`Faltam <span class="warn">${m(meta-fat)}</span> de faturamento <small>pra ${usd(meta)} · comissão ${usd(pr)}</small>`}</div><div class="pos" style="font-weight:700">${m(fat)} · ${pc.toFixed(1).replace('.',',')}%</div></div>
  <div class="gtrack"><i style="width:${pc}%"></i></div>
  <div class="gsteps">${FAIXAS.map(([x,c],i)=>`<div class="${i===at?'now':''} ${i<=at?'ok':''}"><b>${usd(x)}</b>comissão ${usd(c)}</div>`).join('')}</div>
- <div class="gfoot"><span>Comissão garantida: <b>${usd(at>=0?FAIXAS[at][1]:0)}</b></span><span>No mês: ${cnt.reduce((a,b)=>a+b,0)} dias com meta · ${usd(com)} em comissão</span></div>`;
+ <div class="gfoot"><span>Comissão garantida: <b>${usd(at>=0?FAIXAS[at][1]:0)}</b></span><span>No mês: ${(t=>t+(t===1?' dia':' dias'))(cnt.reduce((a,b)=>a+b,0))} com meta · ${usd(com)} em comissão</span></div>`;
 }
 async function renderChart(){
  const[a,b]=range();const d=b;const h=await get('abade/horas/'+d+'.json',d===hojeBRT());
@@ -275,7 +275,7 @@ function renderTable({C,K,A,P}){
  const cell=(c,o)=>{switch(c){
   case'nome':{const st=o.status?`<span class="st ${o.status==='ACTIVE'?'on':/DISABLED|UNSETTLED|PENDING|CLOSED/.test(o.status)?'bad':''}" title="${o.status}"></span>`:'';const tg=S.tab==='Campanhas'&&o.tipo==='Aquecimento'?'<span class="tag">aquec.</span>':'';const sub=S.tab==='Anúncios'?`<div style="color:var(--dim);font-size:11px">${o.camp||''}</div>`:'';return `<td title="${o.nome}" class="${S.tab==='Campanhas'||S.tab==='Contas'?'nm':''}" data-n="${o.nome}">${st}${o.nome}${tg}${sub}</td>`}
   case'conta':return`<td>${o.conta||''}</td>`;case'gasto':return`<td>${m(o.gasto)}<span class="mini"><i style="width:${(o.gasto||0)/maxG*100}%"></i></span></td>`;case'imposto':return`<td style="color:var(--dim)">${o.imposto?m(-o.imposto):'—'}</td>`;case'share':return`<td>${pct(o.share)}</td>`;case'vendas':return`<td>${o.vendas||'—'}</td>`;
-  case'cpa':return`<td class="${!o.cpa?'':o.cpa<=33?'pos':o.cpa<=50?'warn':'neg'}">${o.cpa?m(o.cpa):'—'}</td>`;case'fat':return`<td>${m(o.fat)}</td>`;case'uv':return`<td>${o.uv?o.uv+` <span style="color:var(--dim)">${pct(o.vendas?o.uv/o.vendas:0)}</span>`:'—'}</td>`;
+  case'cpa':return`<td class="${!o.cpa?'':o.cpa<=33?'pos':o.cpa<=50?'warn':'neg'}">${o.cpa?m(o.cpa):'—'}</td>`;case'fat':return`<td>${m(o.fat)}</td>`;case'uv':return`<td>${o.uv?o.uv+` <span style="color:var(--dim)">${o.vendas?pct(o.uv/o.vendas):''}</span>`:'—'}</td>`;
   case'lucro':return`<td class="${cls(o.lucro)}">${m(o.lucro)}</td>`;case'roi':return`<td class="${roiCls(o.roi)}">${r2(o.roi)}</td>`}};
  const tr=T.gasto?T.fat/T.gasto:0;
  const foot={nome:`Total · ${rows.length}`,conta:'',gasto:m(T.gasto),vendas:T.vendas,cpa:T.vendas?m(T.gasto/T.vendas):'—',fat:m(T.fat),uv:T.uv,imposto:m(-T.imposto),share:'100%',lucro:`<span class="${cls(T.lucro)}">${m(T.lucro)}</span>`,roi:`<span class="${roiCls(tr)}">${r2(tr)}</span>`};
