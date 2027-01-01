@@ -1,12 +1,12 @@
 {
   "resumo": {
     "gasto": 0,
-    "vendas": 0,
+    "vendas": 1,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
-    "fat": 0,
-    "lucro": 0,
+    "fat": 34.01,
+    "lucro": 34.01,
     "roi": null,
     "upsell": {
       "vendas": 0,
@@ -249,12 +249,12 @@
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 0,
-      "vendas": 0,
+      "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 0,
-      "lucro": 0,
+      "fat": 34.01,
+      "lucro": 34.01,
       "roi": null,
       "upsell": {
         "vendas": 0,
@@ -262,18 +262,54 @@
       }
     }
   ],
-  "campanhas": [],
+  "campanhas": [
+    {
+      "tipo": "Venda",
+      "conta": "CA21",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "Abade - CA21 - Leva 10 Vencedores - CBO - WW - 28.12",
+      "campanha_id": "120254924021580349",
+      "criada": null,
+      "inicio": null,
+      "fuso": null,
+      "status": null,
+      "status_utmify": null,
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 34.01,
+      "lucro": 34.01,
+      "roi": null,
+      "upsell": {
+        "vendas": 0,
+        "fat": 0
+      }
+    }
+  ],
   "anuncios": [],
-  "paises": {},
-  "fontes": {
-    "conta": "2027-01-01T03:00:04.445Z",
-    "campanha": "2027-01-01T03:00:04.445Z",
-    "anuncio": "2027-01-01T03:00:04.445Z"
+  "paises": {
+    "US": {
+      "f": 1,
+      "u": 0,
+      "a": 0,
+      "b": 0,
+      "cents": 3401
+    }
   },
-  "atualizado_em": "2027-01-01T03:00:04.445Z",
+  "fontes": {
+    "conta": "2027-01-01T03:10:26.629Z",
+    "campanha": "2027-01-01T03:10:26.629Z",
+    "anuncio": "2027-01-01T03:10:26.629Z"
+  },
+  "atualizado_em": "2027-01-01T03:10:26.629Z",
   "upsell_pendente": {
-    "vendas": 0,
-    "fat": 0
+    "vendas": 1,
+    "fat": 52.84
   },
   "upsell_horas": {},
   "campanhas_hora": {},
