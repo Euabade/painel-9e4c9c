@@ -1,0 +1,283 @@
+{
+  "resumo": {
+    "gasto": 0,
+    "vendas": 0,
+    "imposto": 0,
+    "taxas": 0,
+    "pendentes": 0,
+    "fat": 0,
+    "lucro": 0,
+    "roi": null,
+    "upsell": {
+      "vendas": 0,
+      "fat": 0
+    }
+  },
+  "contas": [
+    {
+      "conta": "CA1",
+      "moeda": null,
+      "limite": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null,
+      "upsell": {
+        "vendas": 0,
+        "fat": 0
+      }
+    },
+    {
+      "conta": "CA3",
+      "moeda": null,
+      "limite": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null,
+      "upsell": {
+        "vendas": 0,
+        "fat": 0
+      }
+    },
+    {
+      "conta": "CA4",
+      "moeda": null,
+      "limite": null,
+      "status": "DISABLED",
+      "status_utmify": "DISABLED",
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null,
+      "upsell": {
+        "vendas": 0,
+        "fat": 0
+      }
+    },
+    {
+      "conta": "CA5",
+      "moeda": null,
+      "limite": null,
+      "status": "DISABLED",
+      "status_utmify": "DISABLED",
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null,
+      "upsell": {
+        "vendas": 0,
+        "fat": 0
+      }
+    },
+    {
+      "conta": "CA6",
+      "moeda": null,
+      "limite": null,
+      "status": "DISABLED",
+      "status_utmify": "DISABLED",
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null,
+      "upsell": {
+        "vendas": 0,
+        "fat": 0
+      }
+    },
+    {
+      "conta": "CA7",
+      "moeda": null,
+      "limite": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null,
+      "upsell": {
+        "vendas": 0,
+        "fat": 0
+      }
+    },
+    {
+      "conta": "CA8",
+      "moeda": null,
+      "limite": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null,
+      "upsell": {
+        "vendas": 0,
+        "fat": 0
+      }
+    },
+    {
+      "conta": "CA9",
+      "moeda": null,
+      "limite": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null,
+      "upsell": {
+        "vendas": 0,
+        "fat": 0
+      }
+    },
+    {
+      "conta": "CA10",
+      "moeda": null,
+      "limite": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null,
+      "upsell": {
+        "vendas": 0,
+        "fat": 0
+      }
+    },
+    {
+      "conta": "CA14",
+      "moeda": null,
+      "limite": null,
+      "status": "DISABLED",
+      "status_utmify": "DISABLED",
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null,
+      "upsell": {
+        "vendas": 0,
+        "fat": 0
+      }
+    },
+    {
+      "conta": "CA15",
+      "moeda": null,
+      "limite": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null,
+      "upsell": {
+        "vendas": 0,
+        "fat": 0
+      }
+    },
+    {
+      "conta": "CA16",
+      "moeda": null,
+      "limite": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null,
+      "upsell": {
+        "vendas": 0,
+        "fat": 0
+      }
+    },
+    {
+      "conta": "CA21",
+      "moeda": null,
+      "limite": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null,
+      "upsell": {
+        "vendas": 0,
+        "fat": 0
+      }
+    }
+  ],
+  "campanhas": [],
+  "anuncios": [],
+  "paises": {},
+  "fontes": {
+    "conta": "2027-01-02T03:00:06.713Z",
+    "campanha": "2027-01-02T03:00:06.713Z",
+    "anuncio": "2027-01-02T03:00:06.713Z",
+    "gasto": "meta"
+  },
+  "atualizado_em": "2027-01-02T03:00:06.713Z",
+  "upsell_pendente": {
+    "vendas": 0,
+    "fat": 0
+  },
+  "upsell_horas": {},
+  "vendas_lista": [],
+  "campanhas_hora": {},
+  "_dia": "2027-01-02"
+}
